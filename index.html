@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro meu amorzinho 💌</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  .container {
+    text-align: center;
+    padding: 2rem;
+    z-index: 10;
+  }
+  .heart-btn {
+    font-size: 5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: transform 0.3s;
+    animation: pulse 1.5s infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+  }
+  .heart-btn:active { transform: scale(0.9); }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .msg {
+    color: #ffb3d9;
+    font-size: 1.3rem;
+    margin-top: 1rem;
+    opacity: 0;
+    transition: opacity 0.8s, transform 0.8s;
+    transform: translateY(20px);
+    max-width: 340px;
+    line-height: 1.6;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .msg.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .final {
+    font-size: 1.7rem;
+    color: #ff69b4;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+  }
+  .heart-float {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp 4s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+  .hint {
+    color: #6b7a99;
+    font-size: 0.8rem;
+    margin-top: 2rem;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <button class="heart-btn" id="heart" aria-label="Clique no coração">💗</button>
+    <p class="msg" id="msg"></p>
+    <p class="hint" id="hint">clica no coração, amorzinho 💗</p>
+  </div>
+
+<script>
+  const heart = document.getElementById('heart');
+  const msg = document.getElementById('msg');
+  const hint = document.getElementById('hint');
+
+  const mensagens = [
+    "Oi, amorzinho 💕",
+    "Fiz esse cantinho só pra você, vidinha 🥰",
+    "Sabia que você é meu lugar favorito no mundo? 🌎❤️",
+    "Meu programador favorito... dono do meu coração e do meu Wi-Fi mental 😄",
+    "Se eu pudesse te definir em código seria: `const amorzinho = ❤️; // sem fim`",
+    "Você roda na minha cabeça 24/7, sem bug e sem pausa 💻💘",
+    "Te amo mais do que qualquer `while(true)` de amor infinito 🔁💖",
+    "Agora respira fundo e lê isso com calma, vidinha..."
+  ];
+
+  let idx = 0;
+  let clicando = false;
+
+  heart.addEventListener('click', () => {
+    if (clicando) return;
+
+    if (idx < mensagens.length) {
+      msg.textContent = mensagens[idx];
+      msg.classList.add('show');
+      criarCoracao();
+      idx++;
+      if (idx === 1) hint.textContent = "clica de novo 👀";
+    } else {
+      clicando = true;
+      msg.classList.add('final');
+      msg.textContent = "EU TE AMO, AMORZINHO ❤️ pra sempre e mais um pouco";
+      msg.classList.add('show');
+      heart.textContent = '❤️';
+      hint.textContent = '';
+      setInterval(criarCoracao, 300);
+    }
+  });
+
+  function criarCoracao() {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = ['❤️','💖','💗','💕','💘','🩷'][Math.floor(Math.random()*6)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.bottom = '0';
+    h.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+</script>
+</body>
+</html>
